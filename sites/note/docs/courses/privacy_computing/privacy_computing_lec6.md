@@ -76,7 +76,7 @@ date: 2026-04-21
         - 如果 $P_0$ 被攻陷，那攻击者就可以判断 $\mathcal{T}'$ 不是 $\mathcal{T}(0,1)$ 当中的元素，从而断定 $b_1 = 0$，这违背了 $\prod 2AND$ 完美隐私性。
         - 所以 $\mathcal{T}(0,0)$ = $\mathcal{T}(0,1)$ 在此前提下成立
     - 3.同样的，我们可以证明 $\mathcal{T}(0,0)$ = $\mathcal{T}(1,0)$
-    - 4.证明断言：$\mathcal{T}(0,0) \cap \mathcal{T}(0,1) \subset \mathcal{T}(1,1)$
+    - 4.证明断言：$\mathcal{T}(1,0) \cap \mathcal{T}(0,1) \subset \mathcal{T}(1,1)$
         - 这是一个比较抽象的证明。
         - 令 $\mathcal{T} = (m_{01},m_{11},...,m_{0s},m_{1s},y)$，如果 $\mathcal{T} \in \mathcal{T}(0,1) \cap \mathcal{T}(1,0)$
         - 首先，根据 $\mathcal{T} \in \mathcal{T}(0,1)$ 可知，存在随机数 $r_1$ 使得 $P_1$ 以 $b_1$ 和 $r_1$ 作为输入运行协议且收到的消息是 ${m_{0i}}_{i \in [s]}$ 时，会得到 $\mathcal{T}$；
