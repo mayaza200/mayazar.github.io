@@ -82,7 +82,7 @@ date: 2026-04-21
         - 首先，根据 $\mathcal{T} \in \mathcal{T}(0,1)$ 可知，存在随机数 $r_1$ 使得 $P_1$ 以 $b_1$ 和 $r_1$ 作为输入运行协议且收到的消息是 ${m_{0i}}_{i \in [s]}$ 时，会得到 $\mathcal{T}$；
         - 又因为 $\mathcal{T} \in \mathcal{T}(1,0)$，存在随机数 $r_0$ 使得 $P_0$ 以 $b_0$ 和 $r_0$ 作为输入运行协议且收到的消息是 ${m_{1i}}_{i \in [s]}$ 时，会得到 $\mathcal{T}$。
         - 那么，当** $P_0$ 和 $P_1$ 以 $b_0 = 1$，$b_1 = 1$ 以及 $r_0, r_1$ 作为输入运行协议时，也会得到 $\mathcal{T}$，即 $\mathcal{T} \in \mathcal{T}(1,1)$**
-        - 因此 $\mathcal{T}(0,0) \cap \mathcal{T}(0,1) \subset \mathcal{T}(1,1)$
+        - 因此 $\mathcal{T}(1,0) \cap \mathcal{T}(0,1) \subset \mathcal{T}(1,1)$
     - 5.基于前两个断言，我们有：$\mathcal{T}(0,0) \cap \mathcal{T}(0,1) = \mathcal{T}(0,0)$，在结合断言 3，我们可以得到 $\mathcal{T}(0,0) \subset \mathcal{T}(1,1)$。但是在两方 AND 协议当中，(0,0) 会得到 0，(1,1) 会得到 1，因此 $\mathcal{T}(0,0) \cap \mathcal{T}(0,1) = \mathcal{T}(0,0)$ 是不可能成立的，所以假设错误，不可能存在两方 AND 协议满足**完美隐私性和完美正确性**
     - 6.如果 $\prod 2AND$ 的隐私性和正确性有可忽略的失败概率，那么在断言 1 和 2 当中，$\mathcal{T}(0,0)$ 和 $\mathcal{T}(0,1)$ 以及 $\mathcal{T}(0,0)$ 和 $\mathcal{T}(1,0)$ 都有可忽略的统计距离，断言 3 依然成立，依然可以推出矛盾。因此不存在信息论安全的两方 AND 协议。
         
