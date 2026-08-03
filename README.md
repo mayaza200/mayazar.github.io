@@ -28,11 +28,12 @@ personal-site/
 │   │   └── docs/                   # 笔记内容
 │   ├── blog/                       # Hugo 博客站点
 │   │   ├── config.toml             # Hugo 配置
-│   │   └── content/posts/          # 博客文章
+│   │   └── content/                # 博客文章与栏目
 │   └── her/                        # Hugo Her站点
 │       ├── hugo.toml               # Hugo 配置
 │       └── content/                # Her内容
-└── shared/images/                  # 共享图片资源
+├── scripts/                        # 本地与 CI 共用的构建脚本
+└── requirements.txt                # Note 站点的 Python 依赖
 ```
 
 ---
@@ -74,11 +75,11 @@ sites/note/docs/
 
 ### 📖 Blog (博客)
 
-博客使用 Hugo + PaperMod 主题，内容位于 `sites/blog/content/posts/`
+博客使用 Hugo + Paper 主题，内容位于 `sites/blog/content/`
 
 **创建新文章：**
 ```
-sites/blog/content/posts/
+sites/blog/content/
 ├── 分类名/
 │   ├── _index.md              # 分类首页
 │   └── 文章名.md              # 文章文件
@@ -99,8 +100,12 @@ summary: "文章摘要"
 ```
 
 **图片使用：**
-- 图片放在 `sites/blog/static/images/` 或 `shared/images/`
-- 引用方式：`![描述](/images/图片名.jpg)`
+- 图片放在 `sites/blog/static/images/`
+- 引用方式：`![描述](/blog/images/图片名.jpg)`
+
+**正文分段：**
+- 推荐在两个自然段之间保留一个空行，这会生成语义正确的 HTML 段落。
+- Blog 也会保留单换行，兼容中文写作时“一行一段”的习惯。
 
 ---
 
@@ -134,14 +139,14 @@ draft: false
 ```
 
 **图片使用：**
-- 图片放在 `sites/her/static/images/` 或 `shared/images/`
+- 图片放在 `sites/her/static/images/`
 - 引用方式：`![描述](/her/images/图片名.jpg)` 或使用共享图片
 
 ---
 
 ## 图片管理
 
-每个站点的图片都放在各自的目录中，构建时会自动处理到正确的路径：
+每个站点拥有自己的图片目录，避免跨站点路径耦合：
 
 | 站点 | 图片存放位置 | 引用方式 |
 |------|-------------|---------|
@@ -153,6 +158,12 @@ draft: false
 ---
 
 ## 本地预览
+
+首次使用先安装 Note 站点依赖：
+
+```bash
+pip install -r requirements.txt
+```
 
 **Note站点：**
 ```bash

@@ -50,6 +50,8 @@ publishDir = "public"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+      # 保留正文中的单换行，兼容中文写作时“一行一段”的习惯。
+      hardWraps = true
   [markup.highlight]
     style = "github"
     lineNos = false

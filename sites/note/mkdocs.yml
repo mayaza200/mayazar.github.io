@@ -94,6 +94,7 @@ plugins:
         - en
   - git-revision-date-localized:
       enable_creation_date: true
+      enable_parallel_processing: false
       type: timeago
       fallback_to_build_date: true
       locale: zh
@@ -105,6 +106,7 @@ nav:
   - 课程笔记:
     - 硬件安全基础:
       - courses/hardcore_sec/hardcore_sec_lec1.md
+      - courses/hardcore_sec/hardcore_sec_lec2.md
     - 隐私计算与数据合规:
       - courses/privacy_computing/privacy_computing_lec1.md
       - courses/privacy_computing/privacy_computing_lec2.md
@@ -115,6 +117,7 @@ nav:
       - courses/privacy_computing/privacy_computing_lec7.md
       - courses/privacy_computing/privacy_computing_lec8.md
       - courses/privacy_computing/privacy_computing_lec9.md
+      - courses/privacy_computing/privacy_computing_lec10.md
     
     - 计算机系统三:
       - courses/sys3/sys3_lec1.md
@@ -129,6 +132,7 @@ nav:
       - courses/sys3/sys3_lec10.md
       - courses/sys3/sys3_lec11.md
       - courses/sys3/sys3_lec12.md
+      - courses/sys3/sys3_lec13.md
     - 人工智能逻辑:
       - courses/ai_logic/ai_logic_1.md
       - courses/ai_logic/ai_logic_2.md
@@ -147,10 +151,6 @@ nav:
       - research/embodied_sec/articles/rt2.md
       - research/embodied_sec/articles/rt1.md
       - research/embodied_sec/articles/gigabrain0.5.md
-  - 科研:
-    - 具身智能安全:
-      - 论文阅读:
-        - research/embodied_sec/articles/rt2.md
   - 杂项:
     - 学习资源: misc/Learnmore.md
     - 日常记录: misc/9-30.md

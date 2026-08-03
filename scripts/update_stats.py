@@ -66,10 +66,10 @@ def generate_changelog(docs_dir, project_root):
             encoding='utf-8', errors='replace'
         )
         if result.returncode != 0:
-            print("⚠ git log 失败，跳过时间线生成")
+            print("Warning: git log failed; changelog generation skipped")
             return
     except Exception as e:
-        print(f"⚠ git 命令异常: {e}")
+        print(f"Warning: git command failed: {e}")
         return
 
     lines = [
@@ -120,7 +120,7 @@ def main():
     overrides_dir = project_root / 'sites' / 'note' / 'overrides'
 
     if not docs_dir.exists():
-        print(f"错误: 找不到目录 {docs_dir}")
+        print(f"Error: docs directory not found: {docs_dir}")
         return
 
     note_count = count_markdown_files(docs_dir)
@@ -130,8 +130,8 @@ def main():
     update_main_html(overrides_dir, note_count, word_count_str)
     generate_changelog(docs_dir, project_root)
 
-    print(f"✓ 统计: {note_count} 篇, {word_count:,} 字 ({word_count_str})")
-    print(f"✓ 时间线已自动生成")
+    print(f"Stats updated: {note_count} notes, {word_count:,} words ({word_count_str})")
+    print("Changelog generated")
 
 if __name__ == '__main__':
     main()

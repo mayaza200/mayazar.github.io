@@ -225,11 +225,11 @@ date: 2026-05-20
 
 ![windows](../../images/sys3.12.13.jpg)
 
-![Linux](../../image/sys3.12.14.jpg)
+![Linux](../../images/sys3.12.14.jpg)
 
 
 - 看一个例子：
-![eg](../../images/sys3.12.15)
+![eg](../../images/sys3.12.15.jpg)
 
 - 第一个字符：d 表示 directory；- 表示普通文件
 - 后面 3+3+3 个字符分别标记了 owner、group、others 对这个文件的 rwx 权限。

@@ -1,44 +1,119 @@
-/* 文章列表卡片样式 - hugo-paper 主题使用 section */
-/* 日间模式 - 深蓝色 */
-main section.relative {
-  background: #c5ddf0;
-  border: 1px solid #9ec5e0;
-  border-radius: 12px;
-  padding: 1.5rem !important;
-  margin-bottom: 1.2rem !important;
-  transition: all 0.3s ease;
+/* ═══════════════════════════════════════════
+   Text-only archive
+   ═══════════════════════════════════════════ */
+
+.archive-header {
+  margin-bottom: 3rem;
 }
 
-main section.relative:hover {
-  background: #b0d0e8;
-  border-color: #7ab5d8;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+.archive-header h1 {
+  margin: 0 !important;
+  font-size: 2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
-/* 夜间模式 - 浅灰色 */
-.dark main section.relative {
-  background: #3d3d3d;
-  border: 1px solid #4d4d4d;
+.archive-header p {
+  margin: 0.8rem 0 0 !important;
+  color: #98a1b2;
+  font-size: 0.95rem;
 }
 
-.dark main section.relative:hover {
-  background: #454545;
-  border-color: #5a5a5a;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+.archive-list {
+  margin-bottom: 4rem;
 }
 
-/* 文章标题样式 */
-main section.relative h2 {
-  font-size: 1.4rem !important;
-  font-weight: 600 !important;
-  margin-bottom: 0.5rem !important;
+.archive-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 2rem;
+  padding: 0.62rem 0;
 }
 
-/* 日期样式 */
-main section.relative time {
-  opacity: 0.7;
+.archive-entry__link {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.65rem;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit !important;
+  font-size: 1.15rem;
+  font-weight: 520;
+  line-height: 1.55;
+  text-decoration: none !important;
+}
+
+.archive-entry__title {
+  position: relative;
+}
+
+.archive-entry__title::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.12em;
+  left: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.archive-entry__link:hover .archive-entry__title::after,
+.archive-entry__link:focus-visible .archive-entry__title::after {
+  transform: scaleX(1);
+}
+
+.archive-entry__kind {
+  flex: 0 0 auto;
+  color: #a6adba;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.archive-entry time {
+  color: #a6adba;
   font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.archive-pagination {
+  display: flex;
+  margin-top: 4rem;
+}
+
+.archive-pagination__next {
+  margin-left: auto;
+}
+
+.archive-pagination a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 640px) {
+  .archive-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .archive-entry {
+    grid-template-columns: 1fr;
+    row-gap: 0.18rem;
+    padding: 0.72rem 0;
+  }
+
+  .archive-entry__link {
+    font-size: 1.05rem;
+  }
+
+  .archive-entry time {
+    font-size: 0.78rem;
+  }
 }
 
 /* 顶部导航栏样式 - 增加顶部间距 */
@@ -84,16 +159,17 @@ header nav a::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 50%;
-  width: 0;
+  left: 0;
+  width: 100%;
   height: 2px;
   background: currentColor;
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transform: translateX(-50%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 header nav a:hover::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 header nav a:hover {
@@ -208,4 +284,75 @@ header nav a:hover {
   font-style: italic;
   opacity: 0.8;
   font-size: 0.95rem;
+}
+
+/* ═══════════════════════════════════════════
+   Article reading rhythm
+   ═══════════════════════════════════════════ */
+
+/* Only target the content section of a single article. */
+article > section {
+  font-size: 1.08rem;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  overflow-wrap: anywhere;
+}
+
+/* A real Markdown paragraph: separated by an empty source line. */
+article > section > p {
+  margin-top: 0 !important;
+  margin-bottom: 1.45em !important;
+}
+
+/* Goldmark hardWraps fallback: make a single source newline readable too. */
+article > section > p > br {
+  display: block;
+  content: "";
+  margin-top: 1.45em;
+}
+
+article > section > h2,
+article > section > h3,
+article > section > h4 {
+  scroll-margin-top: 2rem;
+}
+
+article > section > h2 {
+  margin-top: 2.6em !important;
+  margin-bottom: 1em !important;
+}
+
+article > section > h3 {
+  margin-top: 2.2em !important;
+  margin-bottom: 0.85em !important;
+}
+
+article > section img {
+  display: block;
+  height: auto;
+  margin: 2rem auto !important;
+  border-radius: 8px;
+}
+
+article > section blockquote {
+  margin: 1.8rem 0 !important;
+}
+
+@media (max-width: 640px) {
+  article > section {
+    font-size: 1rem;
+    line-height: 1.9;
+    letter-spacing: 0;
+    text-align: left;
+  }
+
+  article > section > p {
+    margin-bottom: 1.25em !important;
+  }
+
+  article > section > p > br {
+    margin-top: 1.25em;
+  }
 }

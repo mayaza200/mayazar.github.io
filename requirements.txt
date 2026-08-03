@@ -1,0 +1,6 @@
+# Keep MkDocs below 2.0: Material for MkDocs does not support MkDocs 2.x.
+mkdocs>=1.6,<2
+mkdocs-material>=9.6,<10
+mkdocs-git-revision-date-localized-plugin>=1.4,<2
+pymdown-extensions>=10,<11
+jieba>=0.42,<1

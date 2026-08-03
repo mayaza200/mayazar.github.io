@@ -1,0 +1,53 @@
+{{- define "main" -}}
+
+{{- $pages := union .RegularPages .Sections -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- end -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $paginator := .Paginate $pages -}}
+
+{{- if or .Title .Description -}}
+<header class="archive-header">
+  {{- with .Title -}}
+  <h1>{{- if eq $.Type "tags" -}}#{{- end -}}{{- . -}}</h1>
+  {{- end -}}
+  {{- with .Description -}}
+  <p>{{- . -}}</p>
+  {{- end -}}
+</header>
+{{- end -}}
+
+<div class="archive-list">
+  {{- range $paginator.Pages -}}
+  <div class="archive-entry">
+    <a class="archive-entry__link" href="{{- .RelPermalink -}}">
+      <span class="archive-entry__title">{{- .Title -}}</span>
+      {{- if .IsSection -}}
+      <span class="archive-entry__kind">专题</span>
+      {{- end -}}
+    </a>
+
+    {{- if and (not .IsSection) (not .Date.IsZero) -}}
+    <time datetime="{{- .Date.Format "2006-01-02" -}}">
+      {{- .Date | time.Format ":date_medium" -}}
+    </time>
+    {{- end -}}
+  </div>
+  {{- end -}}
+</div>
+
+{{- if gt $paginator.TotalPages 1 -}}
+<nav class="archive-pagination" aria-label="分页">
+  {{- if $paginator.HasPrev -}}
+  <a href="{{- $paginator.Prev.URL -}}">← {{- i18n "prev_page" -}}</a>
+  {{- end -}}
+  {{- if $paginator.HasNext -}}
+  <a class="archive-pagination__next" href="{{- $paginator.Next.URL -}}">
+    {{- i18n "next_page" -}} →
+  </a>
+  {{- end -}}
+</nav>
+{{- end -}}
+
+{{- end -}}

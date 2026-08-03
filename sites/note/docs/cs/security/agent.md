@@ -13,7 +13,7 @@ date: 2026-02-12T16:56:10+08:00
 
 ### Format
 
-!(format)[/images/skill-1.jpg]
+![Skill 文件结构](../../images/skill-1.jpg)
 
 - SKILL.md为第一指引（有时候还会有一些子技能）
 - 结合任务情况，判断何时需要调用代码脚本（scripts）、翻阅参考文档（ref.）、使用素材资源（assets）
@@ -32,7 +32,7 @@ content: 品牌颜色、字体等文本描述信息
 
 例子2：skill作为复杂agent，以AI-Partner Skill为例
 
-!(partner)[/images/skill-2.jpg]
+![AI Partner Skill](../../images/skill-2.jpg)
 
 使用这样的方式，ai识别到partner功能后就会自主学习并生成向量数据库来进行基于上下文感知的个性化交流
 

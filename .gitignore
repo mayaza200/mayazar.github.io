@@ -1,0 +1,14 @@
+# Generated site output
+/public/
+/sites/*/public/
+/sites/note/site/
+/.audit-output/
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS and editor-local files
+.DS_Store
+Thumbs.db

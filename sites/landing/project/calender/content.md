@@ -713,7 +713,7 @@ electronDownload:
 
 ## 七、项目成果与价值
 
-!(成果)[/images/calender-1.jpg]
+![成果](/images/calender-1.jpg)
 
 ### 1. 成果
 - 完成从“数据录入 → 可视化编辑 → 图片导出 → Windows 打包”的闭环；
